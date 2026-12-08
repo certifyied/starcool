@@ -24,7 +24,7 @@ export const metadata = {
     siteName: "Star Cool Kochi",
     images: [
       {
-        url: "/icon.png",
+        url: "/logo-icon-blue.png",
         width: 512,
         height: 512,
         alt: "About Star Cool Kochi",
@@ -37,7 +37,7 @@ export const metadata = {
     card: "summary_large_image",
     title: "About Star Cool | AC Repair & HVAC Services in Kochi",
     description: "Learn about Star Cool, offering AC repair in Kochi, commercial HVAC services, refrigeration solutions, and professional AC maintenance in Ernakulam.",
-    images: ["/icon.png"],
+    images: ["/logo-icon-blue.png"],
   },
 };
 

@@ -49,7 +49,7 @@ export async function generateMetadata({ params }) {
             siteName: "Star Cool Kochi",
             images: [
               {
-                url: data.blog.main_image_url || "/icon.png",
+                url: data.blog.main_image_url || "/logo-icon-blue.png",
                 width: 1200,
                 height: 630,
                 alt: data.blog.title,
@@ -62,7 +62,7 @@ export async function generateMetadata({ params }) {
             card: "summary_large_image",
             title: data.blog.title,
             description: data.blog.subtitle || data.blog.title,
-            images: [data.blog.main_image_url || "/icon.png"],
+            images: [data.blog.main_image_url || "/logo-icon-blue.png"],
           },
         };
       }

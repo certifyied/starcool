@@ -24,7 +24,7 @@ export const metadata = {
     siteName: "Star Cool Kochi",
     images: [
       {
-        url: "/icon.png",
+        url: "/logo-icon-blue.png",
         width: 512,
         height: 512,
         alt: "Star Cool Appliance Blog",
@@ -37,7 +37,7 @@ export const metadata = {
     card: "summary_large_image",
     title: "AC Repair & Home Appliance Maintenance Blog | Star Cool",
     description: "Read expert guides on AC repair in Kochi, AC maintenance, refrigerator troubleshooting, washing machine care, and microwave oven servicing from Star Cool.",
-    images: ["/icon.png"],
+    images: ["/logo-icon-blue.png"],
   },
 };
 

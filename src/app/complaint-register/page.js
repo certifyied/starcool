@@ -24,7 +24,7 @@ export const metadata = {
     siteName: "Star Cool Kochi",
     images: [
       {
-        url: "/icon.png",
+        url: "/logo-icon-blue.png",
         width: 512,
         height: 512,
         alt: "Register Appliance Complaint - Star Cool Kochi",
@@ -37,7 +37,7 @@ export const metadata = {
     card: "summary_large_image",
     title: "Register AC Repair & Service Complaints | Star Cool",
     description: "Register your AC repair or appliance service complaint with Star Cool in Kochi. Request assistance for AC, refrigerator, washing machine, and freezer issues.",
-    images: ["/icon.png"],
+    images: ["/logo-icon-blue.png"],
   },
 };
 

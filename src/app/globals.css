@@ -1388,3 +1388,425 @@ button, input, select, textarea {
 }
 
 
+/* ==========================================
+   STAR COOL - CUSTOMER REVIEWS PAGE
+   ========================================== */
+
+.reviews-page {
+  background: #fff;
+  color: var(--text-primary);
+}
+
+.reviews-hero {
+  padding: 25px 0 85px;
+  background: linear-gradient(135deg, #f0f9ff 0%, #ffffff 75%);
+}
+
+.reviews-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-bottom: 65px;
+}
+
+.reviews-breadcrumb a {
+  color: var(--teal-dark);
+  font-weight: 600;
+}
+
+.reviews-breadcrumb i {
+  font-size: 10px;
+}
+
+.reviews-hero-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  align-items: center;
+  gap: 70px;
+}
+
+.reviews-hero-content h1 {
+  font-size: clamp(38px, 5vw, 58px);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -1.5px;
+  margin-bottom: 24px;
+}
+
+.reviews-hero-content h1 span {
+  display: block;
+  color: var(--teal-dark);
+}
+
+.reviews-hero-content > p {
+  max-width: 570px;
+  font-size: 17px;
+  color: var(--text-secondary);
+  line-height: 1.8;
+  margin-bottom: 30px;
+}
+
+.reviews-hero-actions,
+.reviews-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 15px;
+}
+
+.reviews-trust-card {
+  background: #fff;
+  padding: 38px;
+  border: 1px solid rgba(2, 132, 199, 0.14);
+  border-radius: 24px;
+  box-shadow: 0 20px 50px rgba(2, 132, 199, 0.09);
+}
+
+.google-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.google-logo i,
+.reviews-google-icon i {
+  font-size: 32px;
+  color: #4285f4;
+}
+
+.trust-stars {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin: 30px 0 15px;
+}
+
+.trust-stars > span {
+  font-size: 46px;
+  font-weight: 800;
+}
+
+.trust-stars div {
+  display: flex;
+  gap: 4px;
+  color: #fbbc04;
+}
+
+.reviews-trust-card > p {
+  color: var(--text-secondary);
+  line-height: 1.7;
+  margin-bottom: 24px;
+}
+
+.reviews-google-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--teal-dark);
+  font-weight: 700;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.trust-card-footer {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--text-muted);
+  font-size: 13px;
+  margin-top: 20px;
+}
+
+.trust-card-footer i {
+  color: #16a34a;
+}
+
+.reviews-google-section {
+  padding: 90px 0;
+  background: #fff;
+}
+
+.reviews-google-panel {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding: 35px;
+  background: #fff;
+  border: 1px solid rgba(2, 132, 199, 0.15);
+  border-radius: 20px;
+  box-shadow: var(--gradient-card-glow);
+}
+
+.reviews-google-icon {
+  width: 70px;
+  height: 70px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f0f9ff;
+  border-radius: 16px;
+}
+
+.reviews-google-info {
+  flex: 1;
+}
+
+.reviews-google-info h3 {
+  font-size: 22px;
+  font-weight: 800;
+  margin-bottom: 5px;
+}
+
+.reviews-google-info > p {
+  color: var(--text-secondary);
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.reviews-rating {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.reviews-rating strong {
+  font-size: 22px;
+}
+
+.reviews-stars {
+  color: #fbbc04;
+  letter-spacing: 2px;
+}
+
+.reviews-rating-label {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.reviews-disclaimer {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 13px;
+  margin-top: 22px;
+}
+
+.reviews-services-section {
+  padding: 95px 0;
+  background: var(--bg-secondary);
+}
+
+.reviews-services-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.reviews-services-grid .feature-card {
+  padding: 30px 24px;
+}
+
+.reviews-benefits-section {
+  padding: 95px 0;
+}
+
+.reviews-benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.reviews-benefit-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 28px;
+  border: 1px solid rgba(2, 132, 199, 0.13);
+  border-radius: 16px;
+  background: #fff;
+  transition: var(--transition-smooth);
+}
+
+.reviews-benefit-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--gradient-card-glow);
+  border-color: var(--teal);
+}
+
+.reviews-benefit-icon {
+  width: 50px;
+  height: 50px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: var(--blue-light);
+  color: var(--teal);
+  font-size: 21px;
+}
+
+.reviews-benefit-card h3 {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 7px;
+}
+
+.reviews-benefit-card p {
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.reviews-cta-section {
+  padding: 85px 0;
+  background: var(--gradient-brand);
+}
+
+.reviews-cta-content {
+  max-width: 760px;
+  margin: 0 auto;
+  text-align: center;
+  color: #fff;
+}
+
+.reviews-cta-label {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 18px;
+  opacity: 0.85;
+}
+
+.reviews-cta-content h2 {
+  font-size: clamp(30px, 4vw, 42px);
+  line-height: 1.2;
+  font-weight: 800;
+  margin-bottom: 18px;
+}
+
+.reviews-cta-content > p {
+  font-size: 16px;
+  line-height: 1.8;
+  opacity: 0.9;
+  margin-bottom: 30px;
+}
+
+.reviews-cta-actions {
+  justify-content: center;
+}
+
+.reviews-cta-white {
+  background: #fff;
+  color: var(--teal-dark);
+  padding: 15px 24px;
+}
+
+.reviews-cta-white:hover {
+  background: #f0f9ff;
+  transform: translateY(-2px);
+}
+
+.reviews-cta-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 14px 22px;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+}
+
+.reviews-cta-outline:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* Reviews page responsive styles */
+@media (max-width: 1024px) {
+  .reviews-hero-grid {
+    grid-template-columns: 1fr 0.85fr;
+    gap: 35px;
+  }
+
+  .reviews-services-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .reviews-hero {
+    padding-bottom: 60px;
+  }
+
+  .reviews-breadcrumb {
+    margin-bottom: 40px;
+  }
+
+  .reviews-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .reviews-hero-content h1 {
+    font-size: 38px;
+  }
+
+  .reviews-hero-content > p {
+    font-size: 15px;
+  }
+
+  .reviews-hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .reviews-hero-actions .btn {
+    width: 100%;
+  }
+
+  .reviews-trust-card {
+    padding: 26px;
+  }
+
+  .reviews-google-section,
+  .reviews-services-section,
+  .reviews-benefits-section {
+    padding: 65px 0;
+  }
+
+  .reviews-google-panel {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 25px;
+  }
+
+  .reviews-google-panel > .btn {
+    width: 100%;
+  }
+
+  .reviews-services-grid,
+  .reviews-benefits-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .reviews-cta-section {
+    padding: 65px 0;
+  }
+
+  .reviews-cta-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .reviews-cta-actions > * {
+    justify-content: center;
+    width: 100%;
+  }
+}
+
+

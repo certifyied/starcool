@@ -29,14 +29,14 @@ export async function generateMetadata({ params }) {
     alternates: {
       canonical: url,
     },
-    openGraph: {
+    openGraph: {  
       title: service.metaTitle,
       description: service.metaDescription,
       url,
       siteName: "Star Cool Kochi",
       images: [
         {
-          url: service.img || "/icon.png",
+          url: service.img || "/logo-icon-blue.png",
           width: 800,
           height: 600,
           alt: service.alt || service.name,
@@ -49,7 +49,7 @@ export async function generateMetadata({ params }) {
       card: "summary_large_image",
       title: service.metaTitle,
       description: service.metaDescription,
-      images: [service.img || "/icon.png"],
+      images: [service.img || "/logo-icon-blue.png"],
     },
   };
 }

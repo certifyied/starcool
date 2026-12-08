@@ -23,7 +23,7 @@ export const metadata = {
     siteName: "Star Cool Kochi",
     images: [
       {
-        url: "/icon.png",
+        url: "/logo-icon-blue.png",
         width: 512,
         height: 512,
         alt: "Star Cool - AC Repair & Home Appliance Service in Kochi",
@@ -36,7 +36,7 @@ export const metadata = {
     card: "summary_large_image",
     title: "AC Repair in Kochi | AC Service & Repairs | Star Cool",
     description: "Looking for AC repair in Kochi? Star Cool offers AC service in Kochi, refrigerator repair, washing machine repair, AC installation, and maintenance.",
-    images: ["/icon.png"],
+    images: ["/logo-icon-blue.png"],
   },
 };
 
