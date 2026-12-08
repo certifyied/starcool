@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef, useCallback } from "react";
 
 const GOOGLE_MAPS_URL =
   "https://www.google.com/maps?cid=12281689825944328847";
@@ -9,14 +9,18 @@ const GOOGLE_MAPS_URL =
 const WRITE_REVIEW_URL =
   "https://g.page/r/CY_a8FTTU3GqECE/review";
 
+const SLIDE_INTERVAL = 4000;
+
 function StarRating({ rating = 5 }) {
+  const safeRating = Math.max(0, Math.min(5, Number(rating) || 0));
+
   return (
     <div
       className="review-stars"
-      aria-label={`${rating} out of 5 stars`}
+      aria-label={`${safeRating} out of 5 stars`}
     >
-      {"★".repeat(rating)}
-      {"☆".repeat(Math.max(0, 5 - rating))}
+      {"★".repeat(safeRating)}
+      {"☆".repeat(5 - safeRating)}
     </div>
   );
 }
@@ -27,6 +31,14 @@ export default function ReviewsPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
+  const [currentSlide, setCurrentSlide] = useState(0);
+  const [visibleSlides, setVisibleSlides] = useState(3);
+  const [isPaused, setIsPaused] = useState(false);
+
+  const sliderRef = useRef(null);
+  const touchStartX = useRef(null);
+
+  // Fetch Google reviews from Supabase API
   useEffect(() => {
     async function fetchReviews() {
       try {
@@ -45,9 +57,12 @@ export default function ReviewsPage() {
 
         setReviews(data.reviews || []);
         setBusiness(data.business || null);
+        setCurrentSlide(0);
       } catch (err) {
         console.error("Reviews loading error:", err);
-        setError("Unable to load customer reviews. Please try again later.");
+        setError(
+          "Unable to load customer reviews. Please try again later."
+        );
       } finally {
         setLoading(false);
       }
@@ -56,10 +71,124 @@ export default function ReviewsPage() {
     fetchReviews();
   }, []);
 
+  // Responsive number of visible testimonials
+  useEffect(() => {
+    function updateVisibleSlides() {
+      if (window.innerWidth <= 600) {
+        setVisibleSlides(1);
+      } else if (window.innerWidth <= 900) {
+        setVisibleSlides(2);
+      } else {
+        setVisibleSlides(3);
+      }
+    }
+
+    updateVisibleSlides();
+
+    window.addEventListener("resize", updateVisibleSlides);
+
+    return () => {
+      window.removeEventListener("resize", updateVisibleSlides);
+    };
+  }, []);
+
+  const maxSlide = Math.max(0, reviews.length - visibleSlides);
+
+  // Keep slide position valid when screen size or review count changes
+  useEffect(() => {
+    setCurrentSlide((previous) =>
+      Math.min(previous, maxSlide)
+    );
+  }, [maxSlide]);
+
+  const nextSlide = useCallback(() => {
+    setCurrentSlide((previous) =>
+      previous >= maxSlide ? 0 : previous + 1
+    );
+  }, [maxSlide]);
+
+  const previousSlide = useCallback(() => {
+    setCurrentSlide((previous) =>
+      previous <= 0 ? maxSlide : previous - 1
+    );
+  }, [maxSlide]);
+
+  // Automatically slide every 4 seconds
+  useEffect(() => {
+    if (
+      loading ||
+      error ||
+      isPaused ||
+      reviews.length <= visibleSlides
+    ) {
+      return;
+    }
+
+    const interval = setInterval(() => {
+      setCurrentSlide((previous) =>
+        previous >= maxSlide ? 0 : previous + 1
+      );
+    }, SLIDE_INTERVAL);
+
+    return () => clearInterval(interval);
+  }, [
+    loading,
+    error,
+    isPaused,
+    reviews.length,
+    visibleSlides,
+    maxSlide,
+  ]);
+
+  // Pause autoplay when the section is outside the viewport
+  useEffect(() => {
+    const slider = sliderRef.current;
+
+    if (!slider || !("IntersectionObserver" in window)) {
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setIsPaused(!entry.isIntersecting);
+      },
+      { threshold: 0.2 }
+    );
+
+    observer.observe(slider);
+
+    return () => observer.disconnect();
+  }, []);
+
+  // Swipe support for mobile
+  function handleTouchStart(event) {
+    touchStartX.current = event.touches[0].clientX;
+  }
+
+  function handleTouchEnd(event) {
+    if (touchStartX.current === null) return;
+
+    const difference =
+      touchStartX.current - event.changedTouches[0].clientX;
+
+    if (Math.abs(difference) > 45) {
+      if (difference > 0) {
+        nextSlide();
+      } else {
+        previousSlide();
+      }
+    }
+
+    touchStartX.current = null;
+  }
+
   return (
     <main className="reviews-page">
+
+      {/* HERO SECTION */}
       <section className="reviews-hero">
         <div className="reviews-container">
+
           <div className="reviews-breadcrumb">
             <a href="/">Home</a>
             <span>/</span>
@@ -112,7 +241,7 @@ export default function ReviewsPage() {
 
               <div className="summary-rating">
                 <span className="summary-score">
-                  {business?.rating?.toFixed(1) || "5.0"}
+                  {Number(business?.rating ?? 5).toFixed(1)}
                 </span>
 
                 <span className="summary-stars">★★★★★</span>
@@ -125,18 +254,21 @@ export default function ReviewsPage() {
               </p>
             </div>
           </div>
+
         </div>
       </section>
 
+      {/* TESTIMONIAL SLIDER */}
       <section className="reviews-list-section">
         <div className="reviews-container">
+
           <div className="reviews-section-heading">
             <div>
               <span className="reviews-eyebrow">
                 WHAT CUSTOMERS SAY
               </span>
 
-              <h2>Customer Reviews</h2>
+              <h2>What Our Customers Say</h2>
 
               <p>
                 Genuine feedback shared by customers on our Google
@@ -164,6 +296,7 @@ export default function ReviewsPage() {
           {!loading && error && (
             <div className="reviews-message reviews-error">
               <p>{error}</p>
+
               <button
                 onClick={() => window.location.reload()}
                 className="reviews-retry-btn"
@@ -181,124 +314,220 @@ export default function ReviewsPage() {
 
           {!loading && !error && reviews.length > 0 && (
             <>
-              <div className="reviews-count">
-                Showing {reviews.length} Google reviews
+              <div className="reviews-slider-top">
+                <span className="reviews-count">
+                  Showing {reviews.length} Google reviews
+                </span>
+
+                {reviews.length > visibleSlides && (
+                  <div className="slider-controls">
+                    <button
+                      type="button"
+                      className="slider-arrow"
+                      onClick={previousSlide}
+                      aria-label="Previous testimonials"
+                    >
+                      &#8592;
+                    </button>
+
+                    <button
+                      type="button"
+                      className="slider-arrow"
+                      onClick={nextSlide}
+                      aria-label="Next testimonials"
+                    >
+                      &#8594;
+                    </button>
+                  </div>
+                )}
               </div>
 
-              <div className="reviews-grid">
-                {reviews.map((review) => {
-                  const name = review.user?.name || "Google User";
-                  const rating = Number(review.rating) || 0;
-                  const details = review.user
-                    ? `${review.user.reviews ?? 0} reviews${
-                        review.user.photos
-                          ? ` · ${review.user.photos} photos`
-                          : ""
-                      }`
-                    : "Google customer";
+              <div
+                className="testimonial-slider"
+                ref={sliderRef}
+                onMouseEnter={() => setIsPaused(true)}
+                onMouseLeave={() => setIsPaused(false)}
+                onFocusCapture={() => setIsPaused(true)}
+                onBlurCapture={(event) => {
+                  if (!event.currentTarget.contains(event.relatedTarget)) {
+                    setIsPaused(false);
+                  }
+                }}
+                onTouchStart={handleTouchStart}
+                onTouchEnd={handleTouchEnd}
+                onTouchCancel={() => {
+                  touchStartX.current = null;
+                }}
+              >
+                <div
+                  className="testimonial-track"
+                  style={{
+                    "--visible-slides": visibleSlides,
+                    transform: `translateX(calc(${currentSlide} * -1 * (100% / ${visibleSlides})))`,
+                  }}
+                >
+                  {reviews.map((review) => {
+                    const name = review.user?.name || "Google User";
+                    const rating = Number(review.rating) || 0;
 
-                  const extra = review.rating_details || {};
+                    const details = review.user
+                      ? `${review.user.reviews ?? 0} reviews${
+                          review.user.photos
+                            ? ` · ${review.user.photos} photos`
+                            : ""
+                        }`
+                      : "Google customer";
 
-                  return (
-                    <article
-                      className="review-card"
-                      key={review.review_id}
-                    >
-                      <div className="review-card-top">
-                        <div className="review-customer">
-                          {review.user?.thumbnail ? (
-                            <img
-                              src={review.user.thumbnail}
-                              alt={`${name} profile`}
-                              className="review-avatar"
-                              referrerPolicy="no-referrer"
-                            />
-                          ) : (
-                            <div className="review-avatar review-avatar-fallback">
-                              {name.charAt(0).toUpperCase()}
+                    const extra = review.rating_details || {};
+
+                    return (
+                      <div
+                        className="testimonial-slide"
+                        key={review.review_id}
+                      >
+                        <article className="review-card">
+
+                          <div className="review-card-top">
+                            <div className="review-customer">
+
+                              {review.user?.thumbnail ? (
+                                <img
+                                  src={review.user.thumbnail}
+                                  alt={`${name} profile`}
+                                  className="review-avatar"
+                                  referrerPolicy="no-referrer"
+                                  loading="lazy"
+                                />
+                              ) : (
+                                <div className="review-avatar review-avatar-fallback">
+                                  {name.charAt(0).toUpperCase()}
+                                </div>
+                              )}
+
+                              <div className="review-customer-info">
+                                <h3>{name}</h3>
+                                <p>{details}</p>
+                              </div>
+                            </div>
+
+                            <span
+                              className="google-g"
+                              aria-label="Google review"
+                            >
+                              G
+                            </span>
+                          </div>
+
+                          <div className="review-rating-row">
+                            <StarRating rating={rating} />
+
+                            <span className="review-date">
+                              {review.date || ""}
+                            </span>
+                          </div>
+
+                          <p className="review-comment">
+                            {review.text ||
+                              "Rated on Google without written feedback."}
+                          </p>
+
+                          {(extra.price_assessment ||
+                            extra.price ||
+                            extra.response_time ||
+                            extra.repair_wait_time) && (
+                            <div className="review-extra">
+
+                              {extra.price_assessment && (
+                                <span>
+                                  <strong>Price assessment:</strong>{" "}
+                                  {extra.price_assessment}
+                                </span>
+                              )}
+
+                              {extra.price && (
+                                <span>
+                                  <strong>Price:</strong> {extra.price}
+                                </span>
+                              )}
+
+                              {extra.response_time && (
+                                <span>
+                                  <strong>Response time:</strong>{" "}
+                                  {extra.response_time}
+                                </span>
+                              )}
+
+                              {extra.repair_wait_time && (
+                                <span>
+                                  <strong>Repair wait time:</strong>{" "}
+                                  {extra.repair_wait_time}
+                                </span>
+                              )}
+
                             </div>
                           )}
 
-                          <div className="review-customer-info">
-                            <h3>{name}</h3>
-                            <p>{details}</p>
+                          <div className="review-card-footer">
+                            {review.link ? (
+                              <a
+                                href={review.link}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                              >
+                                View on Google ↗
+                              </a>
+                            ) : (
+                              <span>Google Review</span>
+                            )}
+
+                            <span className="review-footer-stars">
+                              {"★".repeat(
+                                Math.max(0, Math.min(5, rating))
+                              )}
+                            </span>
                           </div>
-                        </div>
 
-                        <span className="google-g">G</span>
+                        </article>
                       </div>
+                    );
+                  })}
+                </div>
+              </div>
 
-                      <div className="review-rating-row">
-                        <StarRating rating={rating} />
+              {/* PAGINATION DOTS */}
+              {maxSlide > 0 && (
+                <div
+                  className="slider-pagination"
+                  aria-label="Testimonial slide navigation"
+                >
+                  {Array.from(
+                    { length: maxSlide + 1 },
+                    (_, index) => (
+                      <button
+                        key={index}
+                        type="button"
+                        className={`slider-dot ${
+                          currentSlide === index ? "active" : ""
+                        }`}
+                        onClick={() => setCurrentSlide(index)}
+                        aria-label={`Go to testimonial slide ${index + 1}`}
+                        aria-current={
+                          currentSlide === index ? "true" : undefined
+                        }
+                      />
+                    )
+                  )}
+                </div>
+              )}
 
-                        <span className="review-date">
-                          {review.date || ""}
-                        </span>
-                      </div>
-
-                      <p className="review-comment">
-                        {review.text ||
-                          "Rated on Google without written feedback."}
-                      </p>
-
-                      {(extra.price_assessment ||
-                        extra.price ||
-                        extra.response_time ||
-                        extra.repair_wait_time) && (
-                        <div className="review-extra">
-                          {extra.price_assessment && (
-                            <span>
-                              <strong>Price assessment:</strong>{" "}
-                              {extra.price_assessment}
-                            </span>
-                          )}
-
-                          {extra.price && (
-                            <span>
-                              <strong>Price:</strong> {extra.price}
-                            </span>
-                          )}
-
-                          {extra.response_time && (
-                            <span>
-                              <strong>Response time:</strong>{" "}
-                              {extra.response_time}
-                            </span>
-                          )}
-
-                          {extra.repair_wait_time && (
-                            <span>
-                              <strong>Repair wait time:</strong>{" "}
-                              {extra.repair_wait_time}
-                            </span>
-                          )}
-                        </div>
-                      )}
-
-                      <div className="review-card-footer">
-                        {review.link ? (
-                          <a
-                            href={review.link}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                          >
-                            View on Google ↗
-                          </a>
-                        ) : (
-                          <span>Google Review</span>
-                        )}
-
-                        <span className="review-footer-stars">
-                          {"★".repeat(rating)}
-                        </span>
-                      </div>
-                    </article>
-                  );
-                })}
+              <div className="slider-auto-info">
+                <span className="auto-indicator"></span>
+                Automatically showing customer reviews
               </div>
             </>
           )}
 
+          {/* BOTTOM CTA */}
           <div className="reviews-bottom-cta">
             <span className="reviews-eyebrow">
               YOUR FEEDBACK MATTERS
@@ -320,10 +549,13 @@ export default function ReviewsPage() {
               Share Your Experience ↗
             </a>
           </div>
+
         </div>
       </section>
 
+      {/* STYLES */}
       <style jsx>{`
+
         .reviews-page {
           background: #ffffff;
           color: #0a2540;
@@ -333,6 +565,8 @@ export default function ReviewsPage() {
           width: min(1160px, 90%);
           margin: 0 auto;
         }
+
+        /* HERO */
 
         .reviews-hero {
           padding: 35px 0 65px;
@@ -424,6 +658,8 @@ export default function ReviewsPage() {
           background: #eaf5ff;
         }
 
+        /* SUMMARY */
+
         .reviews-summary {
           display: flex;
           align-items: center;
@@ -477,6 +713,8 @@ export default function ReviewsPage() {
           line-height: 1.5;
         }
 
+        /* REVIEWS SECTION */
+
         .reviews-list-section {
           padding: 75px 0;
         }
@@ -511,26 +749,83 @@ export default function ReviewsPage() {
           white-space: nowrap;
         }
 
+        /* SLIDER */
+
+        .reviews-slider-top {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 15px;
+          margin-bottom: 16px;
+        }
+
         .reviews-count {
-          margin-bottom: 18px;
           color: #718096;
           font-size: 13px;
           font-weight: 600;
         }
 
-        .reviews-grid {
-          display: grid;
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-          gap: 20px;
+        .slider-controls {
+          display: flex;
+          gap: 10px;
         }
+
+        .slider-arrow {
+          width: 42px;
+          height: 42px;
+          display: grid;
+          place-items: center;
+          border: 1px solid #dbe5ef;
+          border-radius: 50%;
+          background: #ffffff;
+          color: #0284c7;
+          font-size: 20px;
+          cursor: pointer;
+          transition: 0.2s ease;
+        }
+
+        .slider-arrow:hover {
+          background: #0284c7;
+          border-color: #0284c7;
+          color: white;
+          transform: translateY(-2px);
+        }
+
+        .testimonial-slider {
+          width: 100%;
+          overflow: hidden;
+          background: #ffffff;
+          border: 1px solid #e5edf5;
+          box-shadow: 0 0 30px 0 rgba(4, 34, 69, 0.035);
+          border-radius: 12px;
+          padding: 25px 0;
+          touch-action: pan-y;
+        }
+
+        .testimonial-track {
+          display: flex;
+          align-items: stretch;
+          transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+          will-change: transform;
+        }
+
+        .testimonial-slide {
+          flex: 0 0 calc(100% / var(--visible-slides));
+          min-width: 0;
+          padding: 0 12px;
+          display: flex;
+        }
+
+        /* REVIEW CARDS */
 
         .review-card {
           display: flex;
           flex-direction: column;
+          width: 100%;
           min-width: 0;
           padding: 25px;
           border: 1px solid #e5edf5;
-          border-radius: 14px;
+          border-radius: 12px;
           background: #ffffff;
           box-shadow: 0 5px 20px rgba(15, 45, 75, 0.035);
           transition: 0.2s ease;
@@ -670,6 +965,64 @@ export default function ReviewsPage() {
           flex-shrink: 0;
         }
 
+        /* PAGINATION */
+
+        .slider-pagination {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 9px;
+          margin-top: 25px;
+        }
+
+        .slider-dot {
+          width: 9px;
+          height: 9px;
+          padding: 0;
+          border: none;
+          border-radius: 20px;
+          background: #cbd5e1;
+          cursor: pointer;
+          transition: width 0.3s ease, background 0.3s ease;
+        }
+
+        .slider-dot.active {
+          width: 28px;
+          background: #0284c7;
+        }
+
+        .slider-dot:focus-visible,
+        .slider-arrow:focus-visible {
+          outline: 3px solid #7dd3fc;
+          outline-offset: 3px;
+        }
+
+        .slider-auto-info {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          gap: 8px;
+          margin-top: 15px;
+          color: #94a3b8;
+          font-size: 11px;
+        }
+
+        .auto-indicator {
+          width: 7px;
+          height: 7px;
+          background: #16a34a;
+          border-radius: 50%;
+          animation: auto-pulse 1.8s infinite;
+        }
+
+        @keyframes auto-pulse {
+          50% {
+            opacity: 0.4;
+          }
+        }
+
+        /* LOADING AND ERROR */
+
         .reviews-message {
           text-align: center;
           padding: 55px 20px;
@@ -710,6 +1063,8 @@ export default function ReviewsPage() {
           cursor: pointer;
         }
 
+        /* BOTTOM CTA */
+
         .reviews-bottom-cta {
           text-align: center;
           margin-top: 75px;
@@ -721,6 +1076,18 @@ export default function ReviewsPage() {
         .reviews-bottom-cta p {
           max-width: 570px;
           margin: 0 auto 25px;
+        }
+
+        /* TABLET AND MOBILE */
+
+        @media (max-width: 900px) {
+          .reviews-list-section {
+            padding: 60px 0;
+          }
+
+          .review-card {
+            padding: 21px;
+          }
         }
 
         @media (max-width: 700px) {
@@ -740,21 +1107,9 @@ export default function ReviewsPage() {
             margin-top: 38px;
           }
 
-          .reviews-list-section {
-            padding: 55px 0;
-          }
-
           .reviews-section-heading {
             align-items: flex-start;
             flex-direction: column;
-          }
-
-          .reviews-grid {
-            grid-template-columns: 1fr;
-          }
-
-          .review-card {
-            padding: 21px;
           }
 
           .reviews-bottom-cta {
@@ -762,6 +1117,48 @@ export default function ReviewsPage() {
             padding: 40px 20px;
           }
         }
+
+        @media (max-width: 600px) {
+          .testimonial-slider {
+            padding: 15px 0;
+          }
+
+          .testimonial-slide {
+            padding: 0 10px;
+          }
+
+          .review-card {
+            padding: 22px;
+          }
+
+          .reviews-slider-top {
+            align-items: center;
+          }
+
+          .slider-arrow {
+            width: 38px;
+            height: 38px;
+          }
+        }
+
+        /* ACCESSIBILITY */
+
+        @media (prefers-reduced-motion: reduce) {
+          .testimonial-track {
+            transition: none;
+          }
+
+          .auto-indicator {
+            animation: none;
+          }
+
+          .review-card,
+          .slider-arrow,
+          .slider-dot {
+            transition: none;
+          }
+        }
+
       `}</style>
     </main>
   );

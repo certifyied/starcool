@@ -1810,3 +1810,130 @@ button, input, select, textarea {
 }
 
 
+
+/* =========================================
+   BRAND CUSTOMER SUPPORT SECTION
+========================================= */
+
+.brand-support-section {
+  padding: 85px 0;
+  background: #f8fafc;
+}
+
+.brand-support-section .section-header {
+  text-align: center;
+  max-width: 750px;
+  margin: 0 auto 45px;
+}
+
+.brand-support-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.brand-support-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 24px;
+  background: #ffffff;
+  border: 1px solid #dbe4eb;
+  border-radius: 14px;
+  box-shadow: 0 4px 15px rgba(15, 23, 42, 0.05);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.brand-support-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.10);
+  border-color: #008b8b;
+}
+
+.brand-support-info h3 {
+  margin: 0 0 6px;
+  font-size: 1.15rem;
+  font-weight: 750;
+  color: #0b192c;
+}
+
+.brand-support-info span {
+  color: #64748b;
+  font-size: 0.85rem;
+}
+
+.brand-call-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 15px;
+  background: #008b8b;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 650;
+  border-radius: 8px;
+  white-space: nowrap;
+  transition: background 0.2s ease;
+}
+
+.brand-call-button:hover {
+  background: #006d6d;
+  color: #ffffff;
+}
+
+.brand-support-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 35px;
+  padding: 20px;
+  background: #e9f7f7;
+  border: 1px solid #b9e3e3;
+  border-radius: 12px;
+  color: #075b5b;
+}
+
+.brand-support-footer > i {
+  font-size: 1.5rem;
+}
+
+.brand-support-footer p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.brand-support-footer strong {
+  font-weight: 800;
+}
+
+/* Tablet */
+@media (max-width: 992px) {
+  .brand-support-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Mobile */
+@media (max-width: 576px) {
+  .brand-support-section {
+    padding: 60px 0;
+  }
+
+  .brand-support-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .brand-support-card {
+    padding: 19px;
+  }
+
+  .brand-support-footer {
+    align-items: flex-start;
+    font-size: 0.9rem;
+  }
+}
