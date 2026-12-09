@@ -1869,19 +1869,22 @@ button, input, select, textarea {
   justify-content: center;
   gap: 8px;
   padding: 11px 15px;
-  background: #008b8b;
+  background: var(--gradient-brand);
   color: #ffffff;
   text-decoration: none;
   font-size: 0.88rem;
   font-weight: 650;
   border-radius: 8px;
   white-space: nowrap;
-  transition: background 0.2s ease;
+  transition: var(--transition-smooth);
+  box-shadow: 0 4px 12px var(--teal-glow);
 }
 
 .brand-call-button:hover {
-  background: #006d6d;
+  background: var(--teal-dark);
   color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px var(--teal-glow);
 }
 
 .brand-support-footer {
