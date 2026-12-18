@@ -1940,3 +1940,145 @@ button, input, select, textarea {
     font-size: 0.9rem;
   }
 }
+
+
+/* ==========================================
+   STAR COOL - FLOATING EMAIL & CALL BUTTONS
+   Same design as WhatsApp
+   ========================================== */
+
+/* Email Button */
+.whatsapp-float.email-float {
+  bottom: 168px;
+  background-color: #EA4335;
+  animation: none;
+  box-shadow: 0 6px 24px rgba(234, 67, 53, 0.35),
+              0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.whatsapp-float.email-float:hover {
+  background-color: #d93025;
+  box-shadow: 0 10px 30px rgba(234, 67, 53, 0.45);
+}
+
+/* Call Button */
+.whatsapp-float.call-float {
+  bottom: 98px;
+  background-color: #0284c7;
+  animation: none;
+  box-shadow: 0 6px 24px rgba(2, 132, 199, 0.35),
+              0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.whatsapp-float.call-float:hover {
+  background-color: #0369a1;
+  box-shadow: 0 10px 30px rgba(2, 132, 199, 0.45);
+}
+
+/* Mobile Positioning */
+@media (max-width: 768px) {
+  .whatsapp-float.email-float {
+    bottom: 158px;
+    right: 20px;
+  }
+
+  .whatsapp-float.call-float {
+    bottom: 89px;
+    right: 20px;
+  }
+}
+
+
+/* EMAIL FLOATING BUTTON */
+.whatsapp-float.email-float {
+  bottom: 168px !important;
+  background-color: #EA4335 !important;
+  animation: none !important;
+}
+
+/* CALL FLOATING BUTTON */
+.whatsapp-float.call-float {
+  bottom: 98px !important;
+  background-color: #0284c7 !important;
+  animation: none !important;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  .whatsapp-float.email-float {
+    bottom: 158px !important;
+    right: 20px !important;
+  }
+
+  .whatsapp-float.call-float {
+    bottom: 89px !important;
+    right: 20px !important;
+  }
+}
+
+/* ==========================================
+   STAR COOL - FLOATING CONTACT BUTTONS
+========================================== */
+
+/* Shared contact button positioning */
+.whatsapp-float.email-float,
+.whatsapp-float.call-float {
+  position: fixed !important;
+  right: 28px !important;
+  width: 60px !important;
+  height: 60px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  z-index: 100001 !important;
+  color: #ffffff !important;
+  border-radius: 50% !important;
+  font-size: 28px !important;
+  text-decoration: none !important;
+  animation: none !important;
+}
+
+/* Email */
+.whatsapp-float.email-float {
+  bottom: 168px !important;
+  background: #EA4335 !important;
+  box-shadow: 0 6px 24px rgba(234, 67, 53, 0.35);
+}
+
+/* Call */
+.whatsapp-float.call-float {
+  bottom: 98px !important;
+  background: #0284c7 !important;
+  box-shadow: 0 6px 24px rgba(2, 132, 199, 0.35);
+}
+
+/* Hover */
+.whatsapp-float.email-float:hover {
+  background: #D93025 !important;
+  transform: scale(1.1);
+}
+
+.whatsapp-float.call-float:hover {
+  background: #0369a1 !important;
+  transform: scale(1.1);
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .whatsapp-float.email-float,
+  .whatsapp-float.call-float {
+    right: 20px !important;
+    width: 54px !important;
+    height: 54px !important;
+    font-size: 25px !important;
+  }
+
+  .whatsapp-float.email-float {
+    bottom: 158px !important;
+  }
+
+  .whatsapp-float.call-float {
+    bottom: 89px !important;
+  }
+}
+
